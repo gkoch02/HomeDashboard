@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [6.3.0] - 2026-12-06
+
 ### Added
 
 - `wide_ephemeris`, a panoramic theme after the Apple TV app's Ephemeris: the
