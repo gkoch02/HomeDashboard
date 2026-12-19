@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Log rotation on the Pi works again. logrotate refused `output/` because the
+  directory is group-writable and the config named no user to run as, so
+  `dashboard.log` and `dashboard-web.log` grew without bound and
+  `logrotate.service` failed every night. Re-run `make pi-enable` (or
+  `make install`) to pick up the new config.
+
 ## [6.3.0] - 2026-12-06
 
 ### Added

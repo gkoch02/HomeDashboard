@@ -6,8 +6,14 @@
 # and grew without bound on the SD card (#283). `maxsize` rotates whenever a
 # file passes 5 MB *or* the weekly interval elapses — `size` alone replaces the
 # interval, so the old `weekly` line was dead.
+#
+# `su` is required: output/ is group-writable, and without it logrotate skips
+# both logs as "insecure permissions" and exits 1, every night. It has to be
+# root, not the install user: systemd opens the `append:` logs as root, so the
+# files are root-owned and copytruncate could not write to them otherwise.
 __INSTALL_DIR__/output/dashboard.log
 __INSTALL_DIR__/output/dashboard-web.log {
+    su root root
     weekly
     maxsize 5M
     rotate 4

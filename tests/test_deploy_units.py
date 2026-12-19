@@ -70,3 +70,16 @@ def test_web_enable_advertises_the_dashboard_over_bonjour():
     makefile = (ROOT / "Makefile").read_text()
     recipe = re.search(r"^web-enable:.*?(?=^\S)", makefile, re.M | re.S)
     assert recipe and "deploy/dashboard-web.avahi.service" in recipe.group(0)
+
+
+def test_logrotate_names_a_user_for_the_group_writable_output_dir():
+    """Without ``su``, logrotate skips both logs ("parent directory has insecure
+    permissions") and exits 1. The logs are root-owned (systemd opens the
+    ``append:`` targets as root), so only root can copytruncate them."""
+    conf = (ROOT / "deploy" / "dashboard.logrotate").read_text()
+    stanza = re.search(r"\{(.*?)\}", conf, re.S)
+    assert stanza
+    directives = [line.split() for line in stanza.group(1).splitlines() if line.strip()]
+    assert ["su", "root", "root"] in directives
+    logs = {v.removeprefix("append:") for v in _values("StandardOutput")}
+    assert logs and all(log in conf for log in logs), "every append: log has a stanza"
